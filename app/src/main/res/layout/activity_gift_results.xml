@@ -1,59 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
     android:background="#FFF0F3">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center">
+        android:text="המתנות שמצאנו לך 🎁"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:textColor="#E91E63"
+        android:gravity="center"
+        android:layout_marginBottom="12dp" />
 
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🎁 המתנות שמצאנו לך"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="#E91E63"
-            android:layout_marginBottom="25dp" />
+    <Button
+        android:id="@+id/btnFavorites"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="המועדפים שלי ♥"
+        android:backgroundTint="#E91E63"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="10dp" />
 
-        <TextView
-            android:id="@+id/tvGift1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="🎀 מתנה מספר 1"
-            android:textSize="20sp"
-            android:textColor="#000000"
-            android:padding="20dp"
-            android:background="#FFFFFF"
-            android:layout_marginBottom="15dp" />
+    <ListView
+        android:id="@+id/lvGifts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#F3B7C9"
+        android:dividerHeight="10dp"
+        android:clipToPadding="false" />
 
-        <TextView
-            android:id="@+id/tvGift2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="🎁 מתנה מספר 2"
-            android:textSize="20sp"
-            android:textColor="#000000"
-            android:padding="20dp"
-            android:background="#FFFFFF"
-            android:layout_marginBottom="15dp" />
-
-        <TextView
-            android:id="@+id/tvGift3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="💝 מתנה מספר 3"
-            android:textSize="20sp"
-            android:textColor="#000000"
-            android:padding="20dp"
-            android:background="#FFFFFF" />
-
-    </LinearLayout>
-
-</ScrollView>
+</LinearLayout>

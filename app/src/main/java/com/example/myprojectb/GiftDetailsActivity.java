@@ -1,20 +1,17 @@
 package com.example.myprojectb;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.content.Intent;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class GiftDetailsActivity extends AppCompatActivity {
 
-
-    EditText etName;
-    EditText etCity;
-    EditText etBudget;
-    EditText etForWho;
-    Button btnFindGift;
+    private EditText etName, etCity, etBudget, etForWho;
+    private Button btnFindGift;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,25 +22,44 @@ public class GiftDetailsActivity extends AppCompatActivity {
         etCity = findViewById(R.id.etCity);
         etBudget = findViewById(R.id.etBudget);
         etForWho = findViewById(R.id.etForWho);
-
         btnFindGift = findViewById(R.id.btnFindGift);
 
-        btnFindGift.setOnClickListener(v -> {
+        btnFindGift.setOnClickListener(v -> findGifts());
+    }
 
-            String name = etName.getText().toString();
-            String city = etCity.getText().toString();
-            String budget = etBudget.getText().toString();
-            String forWho = etForWho.getText().toString();
+    private void findGifts() {
+        String name = etName.getText().toString().trim();
+        String city = etCity.getText().toString().trim();
+        String budgetText = etBudget.getText().toString().trim();
+        String forWho = etForWho.getText().toString().trim();
 
-            Intent intent = new Intent(GiftDetailsActivity.this,
-                    GiftResultsActivity.class);
+        if (name.isEmpty() || city.isEmpty() || budgetText.isEmpty() || forWho.isEmpty()) {
+            Toast.makeText(this, "צריך למלא את כל הפרטים", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            intent.putExtra("name", name);
-            intent.putExtra("city", city);
-            intent.putExtra("budget", budget);
-            intent.putExtra("forWho", forWho);
+        int budget;
 
-            startActivity(intent);
-        });
+        try {
+            budget = Integer.parseInt(budgetText);
+
+            if (budget <= 0) {
+                Toast.makeText(this, "התקציב חייב להיות גדול מאפס", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "נא להזין תקציב תקין", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Intent intent = new Intent(GiftDetailsActivity.this, GiftResultsActivity.class);
+
+        intent.putExtra("name", name);
+        intent.putExtra("city", city);
+        intent.putExtra("budget", budget);
+        intent.putExtra("forWho", forWho);
+
+        startActivity(intent);
     }
 }
