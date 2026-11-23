@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "120356007634",
+    "project_id": "giftly-4f025",
+    "storage_bucket": "giftly-4f025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:120356007634:android:4387c075ed3cdd2b61870b",
+        "android_client_info": {
+          "package_name": "com.example.myprojectb"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCO_ZimsQT2t-10mMNeTISCGkPaTPUUlOM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
