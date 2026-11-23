@@ -18,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
         btnStart = findViewById(R.id.btnStart);
 
         btnStart.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, GiftDetailsActivity.class);
+                Intent intent = new Intent(MainActivity.this, GiftDetailsActivity.class);
             startActivity(intent);
         });
     }

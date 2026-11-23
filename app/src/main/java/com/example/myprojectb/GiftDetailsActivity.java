@@ -40,6 +40,7 @@ public class GiftDetailsActivity extends AppCompatActivity {
 
         int budget;
 
+        //נועד כדי למנוע שגיאה כאשר ממירים טקסט למספר
         try {
             budget = Integer.parseInt(budgetText);
 
