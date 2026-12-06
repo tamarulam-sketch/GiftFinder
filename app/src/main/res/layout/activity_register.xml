@@ -33,18 +33,26 @@
         android:inputType="textPersonName"/>
 
     <EditText
-        android:id="@+id/etPhone"
+        android:id="@+id/etUsername"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="מספר טלפון"
-        android:inputType="phone"
+        android:hint="שם משתמש"
+        android:inputType="text"
+        android:layout_marginTop="15dp"/>
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="סיסמה (לפחות 6 תווים)"
+        android:inputType="textPassword"
         android:layout_marginTop="15dp"/>
 
     <Button
         android:id="@+id/btnRegister"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="הרשמה ושליחת קוד"
+        android:text="הרשמה"
         android:layout_marginTop="25dp"
         android:backgroundTint="@color/dark_pink"/>
 

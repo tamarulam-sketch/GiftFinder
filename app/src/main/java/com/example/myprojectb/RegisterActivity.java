@@ -1,4 +1,3 @@
-
 package com.example.myprojectb;
 
 import android.content.Intent;
@@ -7,22 +6,21 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.FirebaseException;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.PhoneAuthOptions;
-import com.google.firebase.auth.PhoneAuthProvider;
+import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.util.concurrent.TimeUnit;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    private EditText etName, etPhone;
+    private EditText etName, etUsername, etPassword;
     private Button btnRegister, btnLogin;
 
     private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,15 +28,12 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register);
 
         mAuth = FirebaseAuth.getInstance();
-
-        // אם המשתמש כבר מחובר, עוברים למסך הראשי
-        if (mAuth.getCurrentUser() != null) {
-            openMain();
-            return;
-        }
+        db = FirebaseFirestore.getInstance();
 
         etName = findViewById(R.id.etName);
-        etPhone = findViewById(R.id.etPhone);
+        etUsername = findViewById(R.id.etUsername);
+        etPassword = findViewById(R.id.etPassword);
+
         btnRegister = findViewById(R.id.btnRegister);
         btnLogin = findViewById(R.id.btnLogin);
 
@@ -52,9 +47,15 @@ public class RegisterActivity extends AppCompatActivity {
     private void register() {
 
         String name = etName.getText().toString().trim();
-        String phone = etPhone.getText().toString().trim();
 
-        if (name.isEmpty() || phone.isEmpty()) {
+        String username = etUsername.getText().toString()
+                .trim().toLowerCase();
+
+        String password = etPassword.getText().toString().trim();
+
+        if (name.isEmpty() || username.isEmpty()
+                || password.isEmpty()) {
+
             Toast.makeText(this,
                     "יש למלא את כל הפרטים",
                     Toast.LENGTH_SHORT).show();
@@ -66,80 +67,86 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        phone = normalizePhone(phone);
-
-        if (phone == null) {
-            etPhone.setError("מספר טלפון לא תקין");
+        if (!username.matches("[a-z0-9._-]{3,20}")) {
+            etUsername.setError(
+                    "שם משתמש חייב להכיל 3-20 תווים באנגלית או מספרים");
             return;
         }
 
-        sendCode(phone, name);
-    }
-
-    private String normalizePhone(String phone) {
-
-        phone = phone.replaceAll("[\\s-]", "");
-
-        if (phone.startsWith("0")) {
-            phone = "+972" + phone.substring(1);
+        if (password.length() < 6) {
+            etPassword.setError(
+                    "הסיסמה חייבת להכיל לפחות 6 תווים");
+            return;
         }
 
-        if (phone.matches("\\+972[0-9]{9}")) {
-            return phone;
-        }
+        String internalEmail = username + "@giftly-user.app";
+        Toast.makeText(this,
+                "ניסיון הרשמה: " + internalEmail, Toast.LENGTH_LONG).show();
 
-        return null;
+        mAuth.createUserWithEmailAndPassword(
+                        internalEmail, password)
+                .addOnCompleteListener(this, task -> {
+
+                    if (task.isSuccessful()) {
+
+                        saveUser(name, username);
+
+                    } else {
+
+                        String error = task.getException() != null
+                                ? task.getException().getMessage()
+                                : "שגיאה לא ידועה";
+
+                        if (error.contains("email-already-in-use")) {
+                            error = "שם המשתמש כבר תפוס";
+                        }
+
+                        Toast.makeText(this,
+                                "ההרשמה נכשלה: " + error,
+                                Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
-    private void sendCode(String phone, String name) {
+    private void saveUser(String name, String username) {
 
-        PhoneAuthOptions options =
-                PhoneAuthOptions.newBuilder(mAuth)
-                        .setPhoneNumber(phone)
-                        .setTimeout(60L, TimeUnit.SECONDS)
-                        .setActivity(this)
-                        .setCallbacks(
-                                new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+        String uid = mAuth.getCurrentUser().getUid();
 
-                                    @Override
-                                    public void onCodeSent(
-                                            @NonNull String verificationId,
-                                            @NonNull PhoneAuthProvider.ForceResendingToken token) {
+        Map<String, Object> user = new HashMap<>();
 
-                                        Intent intent = new Intent(
-                                                RegisterActivity.this,
-                                                VerificationActivity.class);
+        user.put("firstName", name);
+        user.put("username", username);
 
-                                        intent.putExtra("verificationId", verificationId);
-                                        intent.putExtra("phone", phone);
-                                        intent.putExtra("name", name);
-                                        intent.putExtra("mode", "register");
+        db.collection("users")
+                .document(uid)
+                .set(user)
+                .addOnSuccessListener(unused -> {
 
-                                        startActivity(intent);
-                                    }
+                    Toast.makeText(this,
+                            "נרשמת בהצלחה!",
+                            Toast.LENGTH_SHORT).show();
 
-                                    @Override
-                                    public void onVerificationCompleted(
-                                            @NonNull com.google.firebase.auth.PhoneAuthCredential credential) {
-                                        // אפשרות לאימות אוטומטי על ידי Firebase
-                                    }
+                    openMain();
+                })
+                .addOnFailureListener(e -> {
 
-                                    @Override
-                                    public void onVerificationFailed(
-                                            @NonNull FirebaseException e) {
-
-                                        Toast.makeText(RegisterActivity.this,
-                                                "שליחת הקוד נכשלה: " + e.getMessage(),
-                                                Toast.LENGTH_LONG).show();
-                                    }
-                                })
-                        .build();
-
-        PhoneAuthProvider.verifyPhoneNumber(options);
+                    Toast.makeText(this,
+                            "שמירת המשתמש נכשלה: "
+                                    + e.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
     }
 
     private void openMain() {
-        startActivity(new Intent(this, MainActivity.class));
+
+        Intent intent = new Intent(
+                RegisterActivity.this,
+                MainActivity.class);
+
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        startActivity(intent);
         finish();
     }
 }

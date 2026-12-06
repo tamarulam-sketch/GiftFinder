@@ -6,20 +6,15 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.FirebaseException;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.PhoneAuthOptions;
-import com.google.firebase.auth.PhoneAuthProvider;
-
-import java.util.concurrent.TimeUnit;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private EditText etPhone;
+    private EditText etUsername, etPassword;
     private Button btnLogin;
+    private Button btnGoToRegister;
 
     private FirebaseAuth mAuth;
 
@@ -30,71 +25,60 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        etPhone = findViewById(R.id.etLoginPhone);
+        etUsername = findViewById(R.id.etLoginUsername);
+        etPassword = findViewById(R.id.etLoginPassword);
         btnLogin = findViewById(R.id.btnLogin);
+
+        btnGoToRegister = findViewById(R.id.btnGoToRegister);
+
+        btnGoToRegister.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this,
+                    RegisterActivity.class);
+
+            startActivity(intent);
+        });
 
         btnLogin.setOnClickListener(v -> login());
     }
 
     private void login() {
 
-        String phone = etPhone.getText().toString().trim();
-        phone = phone.replaceAll("[\\s-]", "");
+        String username = etUsername.getText().toString()
+                .trim().toLowerCase();
 
-        if (phone.startsWith("0")) {
-            phone = "+972" + phone.substring(1);
-        }
+        String password = etPassword.getText().toString().trim();
 
-        if (!phone.matches("\\+972[0-9]{9}")) {
-            etPhone.setError("מספר טלפון לא תקין");
+        if (username.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this,
+                    "יש למלא את כל הפרטים",
+                    Toast.LENGTH_SHORT).show();
             return;
         }
 
-        sendCode(phone);
-    }
+        String internalEmail = username + "@giftly-user.app";
 
-    private void sendCode(String phone) {
+        mAuth.signInWithEmailAndPassword(internalEmail, password)
+                .addOnCompleteListener(this, task -> {
 
-        PhoneAuthOptions options =
-                PhoneAuthOptions.newBuilder(mAuth)
-                        .setPhoneNumber(phone)
-                        .setTimeout(60L, TimeUnit.SECONDS)
-                        .setActivity(this)
-                        .setCallbacks(
-                                new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+                    if (task.isSuccessful()) {
 
-                                    @Override
-                                    public void onCodeSent(
-                                            @NonNull String verificationId,
-                                            @NonNull PhoneAuthProvider.ForceResendingToken token) {
+                        Toast.makeText(this,
+                                "התחברת בהצלחה!",
+                                Toast.LENGTH_SHORT).show();
 
-                                        Intent intent = new Intent(
-                                                LoginActivity.this,
-                                                VerificationActivity.class);
+                        Intent intent = new Intent(
+                                LoginActivity.this,
+                                MainActivity.class);
 
-                                        intent.putExtra("verificationId", verificationId);
-                                        intent.putExtra("phone", phone);
-                                        intent.putExtra("mode", "login");
+                        startActivity(intent);
+                        finish();
 
-                                        startActivity(intent);
-                                    }
+                    } else {
 
-                                    @Override
-                                    public void onVerificationCompleted(
-                                            @NonNull com.google.firebase.auth.PhoneAuthCredential credential) {
-                                    }
-
-                                    @Override
-                                    public void onVerificationFailed(
-                                            @NonNull FirebaseException e) {
-
-                                        Toast.makeText(LoginActivity.this,
-                                                "לא ניתן לשלוח קוד: " + e.getMessage(),
-                                                Toast.LENGTH_LONG).show();
-                                    }
-                                })
-                        .build();
-
-        PhoneAuthProvider.verifyPhoneNumber(options);
+                        Toast.makeText(this,
+                                "שם המשתמש או הסיסמה שגויים",
+                                Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 }

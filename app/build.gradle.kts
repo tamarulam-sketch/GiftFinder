@@ -52,4 +52,15 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+
+
+// Firebase AI Logic - Gemini
+    implementation("com.google.firebase:firebase-ai")
+
+// App Check - Debug
+    implementation("com.google.firebase:firebase-appcheck-debug")
+
+// Required for Java
+    implementation("com.google.guava:guava:31.0.1-android")
+
 }

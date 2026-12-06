@@ -17,18 +17,36 @@
         android:layout_marginBottom="25dp"/>
 
     <EditText
-        android:id="@+id/etLoginPhone"
+        android:id="@+id/etLoginUsername"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="מספר טלפון"
-        android:inputType="phone"/>
+        android:hint="שם משתמש"
+        android:inputType="text"/>
+
+    <EditText
+        android:id="@+id/etLoginPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="סיסמה"
+        android:inputType="textPassword"
+        android:layout_marginTop="15dp"/>
 
     <Button
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="שליחת קוד התחברות"
+        android:text="התחברות"
         android:layout_marginTop="25dp"
         android:backgroundTint="@color/dark_pink"/>
+
+
+    <Button
+        android:id="@+id/btnGoToRegister"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="אין לך חשבון? הרשמה"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="@color/dark_pink"/>
+
 
 </LinearLayout>
