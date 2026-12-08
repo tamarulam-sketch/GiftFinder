@@ -7,9 +7,7 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import java.util.ArrayList;
 
 /**
@@ -23,7 +21,7 @@ public class GiftResultsActivity extends AppCompatActivity {
 
     private ListView lvGifts;
     private Button btnFavorites;
-
+    private Button btnBack;
     private ProgressBar progressBar;
 
     private ArrayList<OnlineGift> gifts;
@@ -41,7 +39,7 @@ public class GiftResultsActivity extends AppCompatActivity {
 
         lvGifts = findViewById(R.id.lvGifts);
         btnFavorites = findViewById(R.id.btnFavorites);
-
+        btnBack = findViewById(R.id.btnBack);
         progressBar = findViewById(R.id.progressBar);
 
         // קבלת פרטי החיפוש מהמסך הקודם
@@ -56,28 +54,18 @@ public class GiftResultsActivity extends AppCompatActivity {
         if (city == null) city = "";
         if (forWho == null) forWho = "";
 
-        tvTitle.setText(
-                "היי " + name + "! מחפשים לך מתנות 🎁"
-        );
+        tvTitle.setText("היי " + name + "! מחפשים לך מתנות 🎁");
 
         // יצירת אובייקט שמרכז את פרטי החיפוש
-        GiftSearchCriteria criteria =
-                new GiftSearchCriteria(
-                        name,
-                        city,
-                        budget,
-                        forWho
-                );
+        GiftSearchCriteria criteria = new GiftSearchCriteria(
+                        name, city, budget, forWho );
 
         // יצירת רשימת מתנות ריקה
         gifts = new ArrayList<>();
 
         // חיבור הרשימה ל-Adapter
         adapter = new GiftAdapter(
-                this,
-                gifts,
-                false
-        );
+                this, gifts, false);
 
         lvGifts.setAdapter(adapter);
 
@@ -85,10 +73,16 @@ public class GiftResultsActivity extends AppCompatActivity {
         btnFavorites.setOnClickListener(v -> {
 
             Intent intent = new Intent(
-                    GiftResultsActivity.this,
-                    FavoritesActivity.class
-            );
+                    GiftResultsActivity.this, FavoritesActivity.class);
 
+            startActivity(intent);
+        });
+
+        //כפתור חזור
+        btnBack.setOnClickListener(v -> {
+
+            Intent intent = new Intent (
+                    GiftResultsActivity.this, GiftDetailsActivity.class);
             startActivity(intent);
         });
 
@@ -103,15 +97,11 @@ public class GiftResultsActivity extends AppCompatActivity {
             GiftSearchCriteria criteria) {
 
         showLoading(
-                true,
-                "Gemini מחפש לך רעיונות למתנות..."
-        );
+                true, "Gemini מחפש לך רעיונות למתנות...");
 
-        GiftSearchManager searchManager =
-                new GiftSearchManager();
+        GiftSearchManager searchManager = new GiftSearchManager();
 
-        searchManager.searchGifts(
-                criteria,
+        searchManager.searchGifts(criteria,
                 new GiftSearchManager.GiftSearchCallback() {
 
                     @Override

@@ -21,15 +21,6 @@
             android:layout_marginBottom="30dp" />
 
         <EditText
-            android:id="@+id/etName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Your name"
-            android:inputType="text"
-            android:textSize="18sp"
-            android:layout_marginBottom="15dp" />
-
-        <EditText
             android:id="@+id/etCity"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
