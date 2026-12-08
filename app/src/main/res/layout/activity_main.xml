@@ -1,42 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="30dp">
+    android:background="@drawable/bg_giftly_welcome">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="🎁"
-        android:textSize="70sp"
-        android:layout_marginBottom="10dp" />
+        android:layout_gravity="top|end"
+        android:layout_marginTop="100dp"
+        android:layout_marginEnd="35dp"
+        android:text="♡"
+        android:textColor="#F04B83"
+        android:textSize="65sp"
+        android:alpha="0.8" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Giftly"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textColor="@color/dark_pink"
-        android:layout_marginBottom="30dp" />
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginStart="25dp"
+        android:text="✦"
+        android:textColor="#FFC45C"
+        android:textSize="35sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎁"
+            android:textSize="112sp"
+            android:layout_marginBottom="22dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Giftly"
+            android:textColor="#E91E63"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.03"
+            android:layout_marginBottom="22dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Find you the perfect gift!"
+            android:textColor="#55505A"
+            android:textSize="23sp"
+            android:fontFamily="sans"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="180dp"
+            android:layout_height="wrap_content"
+            android:text="━━━━━━━━♡"
+            android:textColor="#F05A8B"
+            android:textSize="19sp"
+            android:gravity="center"
+            android:layout_marginBottom="65dp" />
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:text="Let's start   →"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#E91E63"
+            android:elevation="8dp"
+            android:stateListAnimator="@null" />
+
+    </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="find you the perfect gift!"
-        android:textSize="20sp"
-        android:layout_marginBottom="40dp" />
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="35dp"
+        android:layout_marginBottom="45dp"
+        android:text="♡"
+        android:textColor="#F28AAE"
+        android:textSize="75sp"
+        android:alpha="0.65" />
 
-    <Button
-        android:id="@+id/btnStart"
-        android:layout_width="250dp"
-        android:layout_height="60dp"
-        android:text="Let's start 🎁"
-        android:textSize="18sp"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/dark_pink" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="35dp"
+        android:layout_marginBottom="45dp"
+        android:text="🎀"
+        android:textSize="65sp"
+        android:alpha="0.7" />
 
-</LinearLayout>
+</FrameLayout>

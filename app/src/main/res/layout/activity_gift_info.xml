@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF0F3"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="→ חזרה למתנות"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#E91E63"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="פרטי המתנה 🎁"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#AD1457"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:id="@+id/tvGiftTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="שם המתנה"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#880E4F"
+            android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/tvGiftDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="תיאור המתנה"
+            android:textSize="16sp"
+            android:textColor="#444444"
+            android:layout_marginBottom="16dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="#FCE4EC"
+            android:layout_marginBottom="20dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="התקציב שהגדרת 💰"
+                android:textSize="16sp"
+                android:textColor="#880E4F" />
+            <TextView
+                android:id="@+id/tvBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 ₪"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:textColor="#AD1457"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="איפה אפשר לקנות? 🛍️"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="#AD1457"
+            android:layout_marginBottom="12dp" />
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_margin="16dp" />
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="16sp"
+            android:textColor="#880E4F"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+        <LinearLayout
+            android:id="@+id/shopsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <WebView
+            android:id="@+id/webSearchEntryPoint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/sourcesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="המידע על החנויות והמחירים עשוי להשתנות. מומלץ לבדוק מול החנות לפני הרכישה."
+            android:textSize="12sp"
+            android:textColor="#777777"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>
